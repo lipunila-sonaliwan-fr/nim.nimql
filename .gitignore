@@ -3,3 +3,17 @@ nimble.develop
 nimble.paths
 nimbledeps
 nimql
+/linOS
+/macOS
+/winOS
+sign_nimql.sh
+nimQL-macos.zip
+/nimql.app
+*.exe
+nimqlrt
+nimqlgen
+/zig
+zig.7z
+winOS.7z
+linOS.7z
+macOS.7z
