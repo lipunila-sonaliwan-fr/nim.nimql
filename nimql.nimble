@@ -1,6 +1,6 @@
 # CC BY-NC-SA 4.0 - jean-marc "jihem" quere 2026
 import std/algorithm
-version       = "1.0.0"
+version       = "1.0.1"
 author        = "jean-marc \"jihem\" quere"
 description   = "nimQL: multithreaded Prolog in Nim (IDE, console, LSP, databases, FFI, generation with Zig)"
 license       = "CC BY-NC-SA 4.0"
@@ -83,13 +83,54 @@ task docs, "Regenerates the markdown documentation of the packages (src/nimql/do
   if not fileExists(exe("nimqlrt")): buildConsole()
   exec "./" & exe("nimqlrt") & " --doc src/nimql/doc"
 
-task atoms, "Regenerates src/nimql/knownatoms.nim (A\"...\" atoms of the sources; python3)":
-  exec "python3 tools/atoms_nimql.py src/nimql"
+task atoms, "Regenerates src/nimql/knownatoms.nim (A\"...\" atoms of the sources) with nimqlrt":
+  # an out-of-date table does not prevent building nimqlrt (unknown atoms are interned at run time)
+  if not fileExists(exe("nimqlrt")): buildConsole()
+  exec "./" & exe("nimqlrt") & " tools/atoms_nimql.pl -g main -- src/nimql"
 
 task cpackage, "Builds the native package example (examples/17_c_package/mathx.c) with Zig":
   let ext = when defined(windows): ".dll" elif defined(macosx): ".dylib" else: ".so"
   exec zigExe() & " cc -shared -O2 -fPIC -Isrc/nimql/include -o src/nimql/examples/17_c_package/mathx" & ext &
        " src/nimql/examples/17_c_package/mathx.c"
+
+# --- Windows icon and version information ---------------------------------------------------
+# Resources (icon src/ressources/nimql.ico + VERSIONINFO) compiled by "zig rc" into COFF objects
+# src/ressources/windows/<program>-<cpu>.o, linked by src/config.nims when building for Windows
+# (MinGW, Zig, clang and MSVC accept them, cross-compilation included). The objects are kept in
+# the repository: rebuild them only after changing the icon or the version.
+
+proc rcText(file, description: string): string =
+  let v = version.split('.')
+  var n = @["0", "0", "0", "0"]
+  for i in 0 ..< min(4, v.len): n[i] = v[i]
+  let nums = n.join(",")
+  result = "1 ICON \"../nimql.ico\"\n" &
+    "1 VERSIONINFO\n FILEVERSION " & nums & "\n PRODUCTVERSION " & nums & "\n" &
+    " FILEOS 0x40004\n FILETYPE 0x1\nBEGIN\n" &
+    "  BLOCK \"StringFileInfo\"\n  BEGIN\n    BLOCK \"040904B0\"\n    BEGIN\n" &
+    "      VALUE \"CompanyName\", \"Jean-Marc QUERE\"\n" &
+    "      VALUE \"FileDescription\", \"" & description & "\"\n" &
+    "      VALUE \"FileVersion\", \"" & version & "\"\n" &
+    "      VALUE \"ProductName\", \"nimQL\"\n" &
+    "      VALUE \"ProductVersion\", \"" & version & "\"\n" &
+    "      VALUE \"LegalCopyright\", \"CC BY-NC-SA 4.0\"\n" &
+    "      VALUE \"OriginalFilename\", \"" & file & ".exe\"\n" &
+    "    END\n  END\n  BLOCK \"VarFileInfo\"\n  BEGIN\n    VALUE \"Translation\", 0x409, 1200\n  END\nEND\n"
+
+task icons, "Windows: icon and version resources of nimql.exe, nimqlrt.exe, nimqlgen.exe (zig rc)":
+  let dir = "src/ressources/windows"
+  mkDir(dir)
+  # project name (src/<project>.nim) -> executable name, description
+  for (project, file, description) in [("nimqlide", "nimql", "nimQL IDE"),
+                                       ("nimqlrt", "nimqlrt", "nimQL console"),
+                                       ("nimqlgen", "nimqlgen", "nimQL application generator")]:
+    let rc = dir & "/" & project & ".rc"
+    writeFile(rc, rcText(file, description))
+    for (cpu, target) in [("amd64", "x86_64"), ("arm64", "aarch64")]:
+      exec zigExe() & " rc /:no-preprocess /:output-format coff /:target " & target & " " &
+           rc & " " & dir & "/" & project & "-" & cpu & ".o"
+    rmFile(rc)
+  echo "-> ", dir
 
 # --- macOS application bundle -----------------------------------------------------------------
 #   nimble app   ->   nimql.app/

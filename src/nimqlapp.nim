@@ -183,6 +183,8 @@ when defined(nimqlGui):
         quitApplication()
       else: discard
 
+  var filProg: Thread[int]   # global: the Thread object must outlive the thread
+
   proc filProgramme(x: int) {.thread.} =
     {.cast(gcsafe).}:
       let I = nouvelInterpreteApp(commandLineParams())
@@ -211,8 +213,7 @@ proc nimql_main(): cint {.exportc, cdecl.} =
     let s = fen.addChild(newEdit("", multiline = true))
     s.dock = dkCenter
     sortieId = s.id
-    var th: Thread[int]
-    createThread(th, filProgramme, 0)
+    createThread(filProg, filProgramme, 0)
     runApplication()
     0
   else:

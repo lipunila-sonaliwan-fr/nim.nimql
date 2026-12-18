@@ -17,14 +17,14 @@ switch("stackTrace", "on")
 # is pushed to the maximum (int16).
 switch("define", "nimCallDepthLimit=32000")
 
-# Icon and version information of the Windows executables (wdlexis+, wdlexisrt,
-# wdlexisgen): precompiled resources in COFF object format, produced by
-# "nimble icones" from src/ressources/wdlexis.png. Accepted as is
+# Icon and version information of the Windows executables (nimql, nimqlrt, nimqlgen;
+# wdlexis+, wdlexisrt, wdlexisgen): precompiled resources in COFF object format, produced by
+# "nimble icons" from src/ressources/nimql.ico. Accepted as is
 # by MinGW (ld), Zig, clang (lld) and MSVC (link), including when cross-compiling.
 when defined(windows):
   block:
     let exe = projectName()
     let cpu = when defined(amd64): "amd64" elif defined(arm64): "arm64" else: ""
     let res = thisDir() & "/ressources/windows/" & exe & "-" & cpu & ".o"
-    if exe in ["wdlexis", "wdlexisrt", "wdlexisgen"] and cpu.len > 0 and fileExists(res):
+    if exe in ["nimqlide", "nimqlrt", "nimqlgen", "wdlexis", "wdlexisrt", "wdlexisgen"] and cpu.len > 0 and fileExists(res):
       switch("passL", "\"" & res & "\"")

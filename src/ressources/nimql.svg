@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- CC BY-NC-SA 4.0 - jean-marc "jihem" quere 2026 -->
+  <!-- nimQL: resolution tree explored by three threads, solution path, database -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16244f"/>
+      <stop offset="1" stop-color="#2b1462"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.38" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="db" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a4f8f"/>
+      <stop offset="0.5" stop-color="#5d76c4"/>
+      <stop offset="1" stop-color="#3a4f8f"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect x="32" y="32" width="960" height="960" rx="210" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="210" fill="url(#halo)"/>
+
+  <!-- database at the base -->
+  <g>
+    <path d="M322 790 v86 a190 44 0 0 0 380 0 v-86" fill="url(#db)"/>
+    <path d="M322 834 a190 44 0 0 0 380 0" fill="none" stroke="#9fb3ff" stroke-opacity="0.5" stroke-width="9"/>
+    <ellipse cx="512" cy="790" rx="190" ry="44" fill="#7d95e6"/>
+    <ellipse cx="512" cy="790" rx="190" ry="44" fill="none" stroke="#c4d1ff" stroke-width="8"/>
+  </g>
+
+  <!-- three threads: branches of the search tree -->
+  <g fill="none" stroke-linecap="round" stroke-width="30">
+    <path d="M512 250 C 440 300, 300 330, 290 460" stroke="#38c8f5"/>
+    <path d="M512 250 C 584 300, 724 330, 734 460" stroke="#ff5f9e"/>
+    <path d="M290 460 C 280 530, 225 560, 215 625" stroke="#38c8f5" stroke-opacity="0.55"/>
+    <path d="M290 460 C 300 530, 345 560, 355 625" stroke="#38c8f5" stroke-opacity="0.55"/>
+    <path d="M734 460 C 724 530, 669 560, 659 625" stroke="#ff5f9e" stroke-opacity="0.55"/>
+    <path d="M734 460 C 744 530, 799 560, 809 625" stroke="#ff5f9e" stroke-opacity="0.55"/>
+  </g>
+  <path d="M512 460 C 505 530, 465 560, 458 625" fill="none" stroke="#ffc23a" stroke-opacity="0.45" stroke-width="30" stroke-linecap="round"/>
+  <!-- failed leaves (backtracking) -->
+  <g fill="#16244f" stroke-width="14">
+    <circle cx="215" cy="640" r="26" stroke="#38c8f5" stroke-opacity="0.7"/>
+    <circle cx="355" cy="640" r="26" stroke="#38c8f5" stroke-opacity="0.7"/>
+    <circle cx="659" cy="640" r="26" stroke="#ff5f9e" stroke-opacity="0.7"/>
+    <circle cx="809" cy="640" r="26" stroke="#ff5f9e" stroke-opacity="0.7"/>
+    <circle cx="458" cy="640" r="26" stroke="#ffc23a" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- solution path (middle thread), glowing, reaching the database -->
+  <g filter="url(#glow)">
+    <path d="M512 250 V 460 C 515 540, 555 565, 560 640 C 563 700, 530 730, 524 772" fill="none" stroke="#ffc23a" stroke-width="34" stroke-linecap="round"/>
+    <circle cx="512" cy="460" r="40" fill="#ffc23a"/>
+    <circle cx="560" cy="640" r="34" fill="#ffc23a"/>
+  </g>
+  <circle cx="512" cy="460" r="18" fill="#2b1462"/>
+  <path d="M546 640 l10 11 l20 -22" fill="none" stroke="#2b1462" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- second-level nodes of the side threads -->
+  <circle cx="290" cy="460" r="36" fill="#38c8f5"/>
+  <circle cx="734" cy="460" r="36" fill="#ff5f9e"/>
+  <circle cx="290" cy="460" r="15" fill="#16244f"/>
+  <circle cx="734" cy="460" r="15" fill="#ff5f9e" stroke="#16244f" stroke-width="10"/>
+
+  <!-- root: the query -->
+  <g filter="url(#glow)">
+    <circle cx="512" cy="240" r="72" fill="#ffffff"/>
+  </g>
+  <circle cx="512" cy="240" r="72" fill="none" stroke="#ffc23a" stroke-width="16"/>
+  <!-- unification: two interlocking rings in the root -->
+  <g fill="none" stroke="#2b1462" stroke-width="13">
+    <circle cx="490" cy="240" r="28"/>
+    <circle cx="534" cy="240" r="28"/>
+  </g>
+</svg>

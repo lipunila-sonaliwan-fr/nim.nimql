@@ -43,6 +43,7 @@ nimble examples      # examples of the manual (src/nimql/examples/*/main.pl)
 | `nimble generator` | `nimqlgen`: application generation |
 | `nimble rtc` | C runtime of the generated applications (`rtcnimql/`, three targets; several minutes) |
 | `nimble distribution` | copies `zig/`, `linOS/`, `macOS/`, `winOS/`, `ttf/`, `LICENCES/` from a wdlexis+ distribution (`WDLEXIS=folder`) |
+| `nimble app` | macOS: `nimql.app` bundle (IDE in `Contents/MacOS`, `nimqlgen`, `zig/`, `rtcnimql/`, `linOS/`, `macOS/`, `winOS/`, `tools/`, `ttf.7z`, `licenses.7z`, `LICENSE.md` in `Contents/Resources`) |
 | `nimble docs` | markdown documentation of the packages (`src/nimql/doc/`) |
 | `nimble cpackage` | native package example in C (Zig) |
 | `nimble atoms` | regenerates the table of constant atoms (after adding `A"..."` in the sources) |

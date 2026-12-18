@@ -649,6 +649,11 @@ var
   genType, genArchive, genLibs, genBut, genLog, genBouton: ControlId
   genCibles: array[3, ControlId]
   genEnCours: Atomic[bool]
+  # the Thread object must outlive the thread (Nim's wrapper reads and writes it until the
+  # thread ends): a global, not a local of the event handler. A local worked by chance on
+  # macOS but crashed on Windows ("unhandled win32 exception") once the handler had returned.
+  filGen: Thread[int]
+  filGenLance: bool
 
 proc genJournal(k: LogKind, s: string) {.gcsafe.} =
   {.cast(gcsafe).}:
@@ -683,8 +688,9 @@ proc gestionGen(ev: var Event) {.nimcall, gcsafe.} =
       genEnCours.store(true)
       genBouton.state = csGrayed
       genLog.value = ""
-      var th: Thread[int]
-      createThread(th, filGeneration, 0)
+      if filGenLance: joinThread(filGen)   # previous generation: already finished
+      createThread(filGen, filGeneration, 0)
+      filGenLance = true
     elif ev.kind == evWindowClose and ev.id == fenGen:
       closeWindow(fenGen)
 
