@@ -16,7 +16,7 @@
 # nimql_project.c under the names nimql_*).
 
 import std/[os, strutils, tables, locks, json, atomics, deques]
-import nimql/[interpreter, precompile]
+import nimql/[interpreter, precompile, lexisbridge]
 import lexis/embarque
 import wdgpath
 when defined(nimqlGui):
@@ -193,6 +193,15 @@ when defined(nimqlGui):
         let f = I.prog.fluxStd(id)
         f.rappel = proc (s: string) = ajouterSortie(s)
       I.prog.fluxStd(0).lireLigne = lireLigneFenetre
+      I.prog.paquetCourant = "io"
+      I.prog.det("console_window", 1, "console_window(+State): GUI applications: state of the output window (normal, minimized, maximized), for programs that open their own Lexis+ windows."):
+        let st = case $atomeDe(a[0])
+          of "minimized": wsMinimized
+          of "maximized": wsMaximized
+          else: wsNormal
+        setWindowState(fen.id, st)
+        true
+      I.prog.paquetCourant = ""
       let code = lancerProgramme(I)
       ajouterSortie("\n[program finished, exit code " & $code & "]\n")
 
@@ -213,6 +222,7 @@ proc nimql_main(): cint {.exportc, cdecl.} =
     let s = fen.addChild(newEdit("", multiline = true))
     s.dock = dkCenter
     sortieId = s.id
+    lexisHeberge = true        # the Lexis+ windows of the program are run by this main loop
     createThread(filProg, filProgramme, 0)
     runApplication()
     0

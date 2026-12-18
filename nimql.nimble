@@ -1,6 +1,6 @@
 # CC BY-NC-SA 4.0 - jean-marc "jihem" quere 2026
 import std/algorithm
-version       = "1.0.1"
+version       = "1.0.2"
 author        = "jean-marc \"jihem\" quere"
 description   = "nimQL: multithreaded Prolog in Nim (IDE, console, LSP, databases, FFI, generation with Zig)"
 license       = "CC BY-NC-SA 4.0"
@@ -34,9 +34,9 @@ proc buildConsole() =
 
 proc buildIde() =
   when defined(windows):
-    exec "nim c --app:gui -d:release -d:sdlttf -o:nimql src/nimqlide.nim"
+    exec "nim c --app:gui -d:release -d:sdlttf -d:nimqlPublication -o:nimql src/nimqlide.nim"
   else:
-    exec "nim c -d:release -d:sdlttf -o:nimql src/nimqlide.nim"
+    exec "nim c -d:release -d:sdlttf -d:nimqlPublication -o:nimql src/nimqlide.nim"
 
 proc buildGenerator() =
   exec "nim c -d:release -o:nimqlgen src/nimqlgen.nim"
@@ -185,7 +185,7 @@ task app, "macOS: builds the nimql.app bundle (IDE, nimqlgen and toolchain in Co
   mkDir(contents & "/MacOS")
   mkDir(res)
   # executables: the IDE in MacOS/, nimqlgen in Resources/ (next to zig/ and rtcnimql/)
-  exec "nim c -d:release -d:sdlttf -o:" & contents & "/MacOS/" & appName & " src/nimqlide.nim"
+  exec "nim c -d:release -d:sdlttf -d:nimqlPublication -o:" & contents & "/MacOS/" & appName & " src/nimqlide.nim"
   exec "nim c -d:release -o:" & res & "/nimqlgen src/nimqlgen.nim"
   writeFile(contents & "/Info.plist", infoPlist())
   writeFile(contents & "/PkgInfo", "APPL????")
