@@ -120,10 +120,12 @@ proc leave*(L: Interp) = L.gil.post()
 template blocking*(L: Interp, body: untyped) =
   # Libère l'interpréteur pendant une attente (pause, réseau, boucle de l'interface...).
   L.leave()
+  if L.crochetQuitter != nil: L.crochetQuitter()
   try:
     body
   finally:
     L.enter()
+    if L.crochetEntrer != nil: L.crochetEntrer()
 
 proc stopRequested*(L: Interp): bool {.inline.} =
   L.stopFlag.load(moRelaxed) or (not L.parentStop.isNil and L.parentStop[].load(moRelaxed))

@@ -256,9 +256,13 @@ proc fournisseurInfobulle(source, texte: string, ligne, col: int): string {.gcsa
 proc rafraichirProblemes() =
   tableDeleteAll(tblProb)
   var lignes: seq[tuple[uid: int, path: string, line: int]]
+  var vus: seq[string]          # a document known under two identifiers is listed once
   avecEtat:
     for uid, x in diagsParUid:
       for d in x.diags:
+        let cle = x.path & "\t" & $d.line & "\t" & d.msg
+        if cle in vus: continue
+        vus.add cle
         discard tableAddLine(tblProb, $d.sev, x.title, $(d.line + 1), d.msg)
         lignes.add (uid, x.path, d.line)
   avecEtat: lignesProb = lignes

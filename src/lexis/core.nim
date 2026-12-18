@@ -264,6 +264,10 @@ type
     args*: seq[string]
     startTime*: float
     hosted*: bool                                 # exécuté dans l'IDE (et non par le runtime).
+    crochetQuitter*, crochetEntrer*: proc () {.nimcall, gcsafe.}
+                                                  # appelés quand l'interpréteur se libère pendant une
+                                                  # attente (blocking) et quand il reprend : un hôte
+                                                  # (nimQL) y rend et reprend son propre verrou
     arbre*: bool                                  # interprétation par l'arbre (LEXIS_ARBRE=1) au lieu
                                                   # des fermetures compilées
     globalTypes*: Table[string, TypeSpec]         # globale g : type (majuscules)

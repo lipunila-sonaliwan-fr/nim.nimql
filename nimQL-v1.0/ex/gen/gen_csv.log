@@ -1,0 +1,18 @@
+== Analysing the project
+   Project: /tmp/gen/csvsum
+   Application: csvsum (console), main file: csvsum.pl
+   Zig 0.17.0: /tmp/m2/nim.wdlexis/zig/linux-x64/zig
+   C runtime: /tmp/nqenb/nimQL/rtcnimql
+== [1/1] Linux x64 - precompiling and transpiling the project to C
+   csvsum.pl: 9 clause(s) and directive(s) precompiled
+   nimql_project.c: 9.389 KiB, runtime cli: 162 C files
+== [1/1] Linux x64 - C compilation by Zig
+   90 runtime file(s) already compiled (cache: /root/.cache/nimql/obj/0.17.0/linux-x64-cli)
+-> Compilation done (73 compiled, 90 cached)
+== [1/1] Linux x64 - linking
+   csvsum: 4.737 MiB (x64)
+== [1/1] Linux x64 - distribution
+   1 project file(s) copied (data, packages, Lexis+ libraries)
+   folder: /tmp/gen/csvsum/distribution/csvsum-linux-x64
+-> [1/1] Linux x64: done
+-> Generation finished [85.7 s]

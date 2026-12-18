@@ -1,0 +1,18 @@
+== Analysing the project
+   Project: /tmp/gen/pricing
+   Application: pricing (library), main file: pricing.pl
+   Zig 0.17.0: /tmp/m2/nim.wdlexis/zig/linux-x64/zig
+   C runtime: /tmp/nqenb/nimQL/rtcnimql
+== [1/1] Linux x64 - precompiling and transpiling the project to C
+   pricing.pl: 11 clause(s) and directive(s) precompiled
+   nimql_project.c: 6.827 KiB, runtime cli: 162 C files
+== [1/1] Linux x64 - C compilation by Zig
+   162 runtime file(s) already compiled (cache: /root/.cache/nimql/obj/0.17.0/linux-x64-cli)
+-> Compilation done (1 compiled, 162 cached)
+== [1/1] Linux x64 - linking
+   libpricing.so: 4.967 MiB (x64)
+== [1/1] Linux x64 - distribution
+   pricing.h: C header of the library
+   folder: /tmp/gen/pricing/distribution/pricing-linux-x64
+-> [1/1] Linux x64: done
+-> Generation finished [162 ms]
