@@ -57,6 +57,7 @@ proc repl(I: Interprete) =
     var fini = false
     let q = lireRequete("?- ", fini)
     if fini and q.strip.len == 0: break
+    I.m.sortie.col = 0              # the Enter of the user brought the cursor back to column 0
     var R: Requete
     try:
       R = I.preparer(q)
@@ -66,10 +67,14 @@ proc repl(I: Interprete) =
     try:
       var encore = true
       while encore:
-        if not R.suivante():
+        let ok = R.suivante()
+        I.m.sortie.vider()
+        if I.m.sortie.col != 0:       # the goal wrote without a final newline
+          echo ""
+          I.m.sortie.col = 0
+        if not ok:
           echo "false."
           break
-        I.m.sortie.vider()
         let rep = R.reponse()
         if not R.encore():
           echo rep, "."
@@ -82,6 +87,7 @@ proc repl(I: Interprete) =
         stdout.flushFile
         var ligne: string
         if not stdin.readLine(ligne): ligne = ""
+        I.m.sortie.col = 0
         if ligne.strip.startsWith(";") or ligne.strip == "n" or ligne.strip == " ":
           echo ";"
         else:
@@ -109,6 +115,9 @@ proc executerBut(I: Interprete, but: string): int =
     return 1
   except PrologError as e:
     stderr.writeLine "ERROR: ", I.m.messageErreur(e.ball)
+    return 2
+  except ErreurSyntaxe as e:
+    stderr.writeLine "Syntax error in the goal: ", e.msg
     return 2
   except Halt as e:
     return e.code
@@ -195,6 +204,9 @@ proc main(): int =
       except PrologError as e:
         stderr.writeLine "ERROR: ", I.m.messageErreur(e.ball)
     inc i
+  if buts.len == 0 and toplevel == "" and I.prog.flags.hasKey(A"$main_exit"):
+    I.m.sortie.vider()
+    return int(I.prog.flags[A"$main_exit"].ival)
   for b in buts:
     let r = executerBut(I, b)
     I.m.sortie.vider()

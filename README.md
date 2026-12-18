@@ -44,6 +44,7 @@ nimble examples      # examples of the manual (src/nimql/examples/*/main.pl)
 | `nimble rtc` | C runtime of the generated applications (`rtcnimql/`, three targets; several minutes) |
 | `nimble distribution` | copies `zig/`, `linOS/`, `macOS/`, `winOS/`, `ttf/`, `LICENCES/` from a wdlexis+ distribution (`WDLEXIS=folder`) |
 | `nimble app` | macOS: `nimql.app` bundle (IDE in `Contents/MacOS`, `nimqlgen`, `zig/`, `rtcnimql/`, `linOS/`, `macOS/`, `winOS/`, `tools/`, `ttf.7z`, `licenses.7z`, `LICENSE.md` in `Contents/Resources`) |
+| `nimble icons` | Windows: icon (`src/ressources/nimql.ico`) and version information of `nimql.exe`, `nimqlrt.exe`, `nimqlgen.exe` (COFF objects in `src/ressources/windows/`, already provided) |
 | `nimble docs` | markdown documentation of the packages (`src/nimql/doc/`) |
 | `nimble cpackage` | native package example in C (Zig) |
 | `nimble atoms` | regenerates the table of constant atoms (after adding `A"..."` in the sources) |
@@ -69,7 +70,7 @@ nimble examples      # examples of the manual (src/nimql/examples/*/main.pl)
 - `src/lexis/`, `src/ide/`, `src/wdgui/`, `src/paquets/`: reused wdlexis+ modules (Lexis+ interpreter,
   editor, graphical interface, packages, database drivers, Zig toolchain). Their internal comments are
   those of wdlexis+; the texts that nimQL shows (dialogs, tooltips, messages) are in English.
-- `tools/`: `rtc_nimql.nim` (C runtime), `atoms_nimql.py`, `compat/` (macOS cross-compilation).
+- `tools/`: `rtc_nimql.nim` (C runtime), `atoms_nimql.pl`, `compat/` (macOS cross-compilation).
 
 ## License
 
